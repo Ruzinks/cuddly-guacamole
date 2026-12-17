@@ -1,0 +1,16 @@
+#!/bin/sh
+# Se ejecuta dentro del sistema al construir la imagen.
+set -e
+G=""; for g in audio video input render netdev plugdev cdrom; do getent group "$g" >/dev/null && G="$G,$g"; done
+useradd -m -s /bin/bash ${G:+-G "${G#,}"} tv
+if [ -f /etc/farol-debug ]; then  # imagen de PRUEBAS: usuario tv / contraseña farol (Ctrl+Alt+F2) y acceso a los logs
+  echo 'tv:farol' | chpasswd
+  usermod -aG adm,systemd-journal tv
+else
+  passwd -l tv                    # imagen final: sin contraseña, solo autologin local en tty1
+fi
+cp -rn /etc/skel/. /home/tv/
+mkdir -p /home/tv/Videos /home/tv/Music
+chown -R tv:tv /home/tv
+chmod +x /usr/local/bin/farol-ctl /usr/local/bin/farol-shell
+systemctl enable NetworkManager systemd-timesyncd

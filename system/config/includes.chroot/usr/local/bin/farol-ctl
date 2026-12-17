@@ -1,0 +1,9 @@
+#!/bin/sh
+# Atajos de teclado -> API del sistema (los usa sway, que atrapa estas teclas antes que la interfaz)
+c() { curl -fsS -m 3 -X POST -H 'X-Farol: 1' -H 'Content-Type: application/json' -d "$2" "http://127.0.0.1:7070/api/$1" >/dev/null; }
+case "$1" in
+  home) c home '{}' ;;
+  up)   c volume '{"delta":5}' ;;
+  down) c volume '{"delta":-5}' ;;
+  mute) c volume '{"mute":true}' ;;
+esac

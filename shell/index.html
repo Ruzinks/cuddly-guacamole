@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Farol</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="glow"></div>
+<div id="app">
+  <header>
+    <div><b id="hm">--:--</b><span id="date"></span></div>
+    <div id="status"><span id="net">Sin conexión</span><span id="vol">Vol 0</span></div>
+  </header>
+
+  <section id="home" class="screen on">
+    <h1 id="appname"></h1>
+    <p id="appdesc"></p>
+    <div id="apps"></div>
+  </section>
+
+  <section id="settings" class="screen">
+    <h2>Ajustes</h2>
+    <div class="cols"><nav id="setnav"></nav><div id="setpanel"></div></div>
+  </section>
+
+  <section id="media" class="screen">
+    <h2>Archivos</h2>
+    <div id="files"></div>
+  </section>
+</div>
+
+<div id="player">
+  <video id="video"></video>
+  <div id="pctl" tabindex="0" data-f>
+    <div id="pbar"><div id="ptitle"></div><div class="track"><i id="pfill"></i></div><div id="ptime"></div></div>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="hud"></div>
+<div id="saver"><b id="sclock"></b></div>
+<script src="app.js"></script>
+</body>
+</html>

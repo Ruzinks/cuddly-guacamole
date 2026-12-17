@@ -1,0 +1,8 @@
+FROM debian:bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    live-build debootstrap gnupg debian-archive-keyring squashfs-tools xorriso mtools dosfstools ca-certificates rsync \
+    grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin syslinux syslinux-common isolinux \
+ && rm -rf /var/lib/apt/lists/*
+COPY system/make-iso.sh /usr/local/bin/make-iso
+RUN chmod +x /usr/local/bin/make-iso
+ENTRYPOINT ["make-iso"]

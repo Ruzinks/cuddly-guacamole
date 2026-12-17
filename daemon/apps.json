@@ -1,0 +1,7 @@
+[
+  {"id":"youtube","name":"YouTube","desc":"Videos y música en pantalla grande","color":"#d9412e","type":"web","url":"https://www.youtube.com/tv"},
+  {"id":"twitch","name":"Twitch","desc":"Transmisiones en vivo","color":"#7b4fe0","type":"web","url":"https://www.twitch.tv"},
+  {"id":"web","name":"Navegador","desc":"Abre cualquier sitio web","color":"#2f6fd6","type":"web","url":"https://duckduckgo.com"},
+  {"id":"media","name":"Archivos","desc":"Videos y música de este equipo y de tus USB","color":"#1d8a86","type":"internal"},
+  {"id":"settings","name":"Ajustes","desc":"Red, sonido, sistema y energía","color":"#667985","type":"internal"}
+]
