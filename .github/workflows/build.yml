@@ -1,0 +1,21 @@
+name: build-iso
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espacio en el runner
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+      - name: Construir el ISO (live-build de Debian 12 dentro de Docker)
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: farol-os-iso
+          path: out/*.iso
+          compression-level: 0
+          retention-days: 7
